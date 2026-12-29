@@ -4,9 +4,9 @@ import { FaReact, FaPython, FaJs } from "react-icons/fa";
 import { BrainCircuit, Database, FileCheck, FileText, TestTube, ScanText } from "lucide-react";
 import { SiElementor, SiExpo, SiFirebase, SiTailwindcss, SiWordpress, SiFastapi, SiPostgresql, SiTypescript } from "react-icons/si";
 import CareAxisImg from "../assets/careaxis.png";
-import OdoNovaImg from "../assets/odonova.webp";
-import RestoPOSImg from "../assets/restopos.webp";
-import DevsByteImg from "../assets/devsbyte.webp";
+import OdoNovaImg from "../assets/odonova.png";
+import RestoPOSImg from "../assets/restopos.png";
+import DevsByteImg from "../assets/devsbyte.png";
 import "./DevelopmentWork.css";
 
 // Update project content and demo URLs here.

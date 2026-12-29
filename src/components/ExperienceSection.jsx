@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import CursaLogoImg from "../assets/cursahealth-logo.png";
-import { ExternalLink,  ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import "./ExperienceSection.css";
 
 // ══════════════════════════════════════════════
@@ -17,8 +17,8 @@ const experiences = [
     role: "Software Engineer",
     date: "May 2025 — Present",
     active: true,
-    what: "Building cross-platform applications using React JS and React Native, and responsive websites in WordPress. Built for Cursa Health's associate doctors as well as broader client projects, integrated with custom backend systems.",
-    tech: ["React JS", "React Native", "Angular", "Cross-Platform", "Web Apps", "Mobile Apps", "REST APIs", "UI/UX"],
+    what: "Developing responsive web and mobile applications with React, React Native and TypeScript, connecting reusable UI components to Python/FastAPI services and PostgreSQL with Alembic migrations. Implementing authentication, access controls and live data workflows; integrating OpenAI models, RAG, vector embeddings and document extraction into structured healthcare workflows. Collaborating on internal tools, backend integrations, frontend tasks and deployments.",
+    tech: ["React JS", "React Native", "TypeScript", "JavaScript", "Tailwind CSS", "Angular", "WordPress", "Python", "FastAPI", "PostgreSQL", "Alembic", "REST APIs", "OpenAI", "RAG", "Vector Embeddings", "Document Processing", "Authentication", "Deployment"],
     links: [
       { label: "Website",  href: "https://cursahealth.com/",                          icon: "globe"    },
       { label: "LinkedIn", href: "https://www.linkedin.com/company/cursa-health/",    icon: "linkedin" },

@@ -38,7 +38,7 @@ const wordVariant = {
 function BlueCard() {
   return (
     <div className="sm-card sm-card--blue">
-      <span className="sm-card-label">The Organization I'm Currently With</span>
+      <span className="sm-card-label">Social Media Manager · Aug 2026 – Nov 2026</span>
       <div className="sm-card-header">
         <div className="sm-logo-wrap sm-logo-wrap--blue">
           <img src={DevsByteLogoImg} alt="DevsByte" className="sm-logo" draggable={false} />
@@ -50,7 +50,7 @@ function BlueCard() {
         <span className="sm-card-index">01</span>
       </div>
       <div className="sm-divider sm-divider--blue" />
-      <p className="sm-card-desc">Currently working with DevsByte across the full digital spectrum, including website development, social media content creation, and managing Meta ad campaigns to grow the brand online.</p>
+      <p className="sm-card-desc">Independently designed and developed the company website in WordPress, from architecture to deployment. Managed social platforms, created campaign graphics and posts, and supported brand consistency and audience growth through Meta campaigns.</p>
       <div className="sm-tags-row">
         {["Website Development", "Content Creation", "Meta Campaigns", "Brand Growth"].map(s => (
           <span key={s} className="sm-tag sm-tag--blue">{s}</span>
@@ -68,7 +68,7 @@ function BlueCard() {
 function YellowCard() {
   return (
     <div className="sm-card sm-card--yellow">
-      <span className="sm-card-label">The Clinic I Worked For</span>
+      <span className="sm-card-label">Social Media & Videography · Mar 2021 – Jan 2023</span>
       <div className="sm-card-header">
         <div className="sm-logo-wrap sm-logo-wrap--yellow">
           <img src={SkinEstheticsLogoImg} alt="Skin Esthetics" className="sm-logo" draggable={false} />
@@ -80,9 +80,9 @@ function YellowCard() {
         <span className="sm-card-index">02</span>
       </div>
       <div className="sm-divider sm-divider--yellow" />
-      <p className="sm-card-desc">Handled complete digital presence for a skin and laser clinic, from building their content identity to running targeted Meta campaigns that drove real client inquiries.</p>
+      <p className="sm-card-desc">Managed Facebook, Instagram and TikTok, designed daily posts and advertising creatives, filmed podcasts, interviews and procedure videos, and handled video editing and music mixing. Ran weekly Meta ads to support client acquisition.</p>
       <div className="sm-tags-row">
-        {["Content Creation", "Meta Campaigns", "Visual Strategy", "Brand Consistency"].map(s => (
+        {["Content Creation", "Meta Campaigns", "Graphic Design", "Videography", "Video Editing"].map(s => (
           <span key={s} className="sm-tag sm-tag--yellow">{s}</span>
         ))}
       </div>
@@ -97,7 +97,7 @@ function YellowCard() {
 function RedCard() {
   return (
     <div className="sm-card sm-card--red">
-      <span className="sm-card-label">The Organization I Worked For</span>
+      <span className="sm-card-label">Social Media Manager · Aug 2022 – Dec 2024</span>
       <div className="sm-card-header">
         <div className="sm-logo-wrap sm-logo-wrap--red">
           <img src={AspireLogoImg} alt="Aspire Group of Colleges" className="sm-logo" draggable={false} />
@@ -109,7 +109,7 @@ function RedCard() {
         <span className="sm-card-index">03</span>
       </div>
       <div className="sm-divider sm-divider--red" />
-      <p className="sm-card-desc">Managed the complete social media presence for the Aspire College Gujar Khan campus, from planning content and designing graphics to running the institute's Facebook page to grow consistent audience engagement.</p>
+      <p className="sm-card-desc">Managed the Aspire College Gujar Khan campus Facebook page, planned and published content to grow audience engagement, and designed social media graphics, posters and banners for campaigns and events.</p>
       <div className="sm-tags-row">
         {["Content Creation", "Graphic Design", "Facebook Management", "Brand Consistency"].map(s => (
           <span key={s} className="sm-tag sm-tag--red">{s}</span>
@@ -133,7 +133,7 @@ export default function SocialMediaWork() {
 
   useGsapScrollTrigger(
     sectionRef,
-    (gsap, ScrollTrigger) => {
+    (gsap) => {
       const track = trackRef.current;
       const row = rowRef.current;
       const blueWrap = blueWrapRef.current;
@@ -141,23 +141,25 @@ export default function SocialMediaWork() {
       const redWrap = redWrapRef.current;
 
       const mm = gsap.matchMedia();
+      // Keep the pinned cards fully within the available viewport.
+      const pinStart = () => "top " + Math.max(0, Math.min(window.innerHeight * 0.20, window.innerHeight - track.offsetHeight - 12)) + "px";
 
-      // 🖥️ LARGE SCREEN — UNTOUCHED
-      mm.add("(min-width: 901px)", () => {
-        gsap.set(blueWrap, { x: -180, scale: 0.8, rotate: -6, opacity: 0, transformOrigin: "50% 50%" });
-        gsap.set(yellowWrap, { x: 160, scale: 0.8, rotate: 6, opacity: 0, transformOrigin: "50% 50%" });
-        gsap.set(redWrap, { x: 160, scale: 0.8, rotate: 6, opacity: 0, transformOrigin: "50% 50%" });
+      // Desktop — original animation sequence with responsive travel distance
+      mm.add("(min-width: 901px) and (min-height: 521px)", () => {
+        gsap.set(blueWrap, { x: -180, scale: 0.8, rotate: -6, autoAlpha: 0, transformOrigin: "50% 50%" });
+        gsap.set(yellowWrap, { x: 160, scale: 0.8, rotate: 6, autoAlpha: 0, transformOrigin: "50% 50%" });
+        gsap.set(redWrap, { x: 160, scale: 0.8, rotate: 6, autoAlpha: 0, transformOrigin: "50% 50%" });
 
         gsap.to(blueWrap, {
-          x: 0, scale: 1, rotate: 0, opacity: 1, ease: "none",
-          scrollTrigger: { trigger: track, start: "top bottom", end: "top 20%", scrub: 0.3, invalidateOnRefresh: true },
+          x: 0, scale: 1, rotate: 0, autoAlpha: 1, ease: "none",
+          scrollTrigger: { trigger: track, start: "top bottom", end: pinStart, scrub: 0.3, invalidateOnRefresh: true },
         });
 
         const tl = gsap.timeline({
           defaults: { ease: "power2.inOut" },
           scrollTrigger: {
             trigger: track, 
-            start: "top 20%",
+            start: pinStart,
             end: () => "+=" + Math.round(window.innerHeight * 3.2), 
             pin: true, 
             pinSpacing: true, 
@@ -170,19 +172,19 @@ export default function SocialMediaWork() {
         tl.addLabel("start")
           .to({}, { duration: 0.3 }) 
           .addLabel("yellowIn")
-          .to(yellowWrap, { x: 0, scale: 1, rotate: 0, opacity: 1, duration: 1 }, "yellowIn")
+          .to(yellowWrap, { x: 0, scale: 1, rotate: 0, autoAlpha: 1, duration: 1 }, "yellowIn")
           .to({}, { duration: 0.6 }) 
           .addLabel("slideRow")
-          .to(row, { x: () => -(blueWrap.offsetWidth + 24), duration: 1 }, "slideRow")
-          .to(blueWrap, { opacity: 0, x: -60, duration: 0.8 }, "slideRow")
+          .to(row, { x: () => -(yellowWrap.offsetLeft - blueWrap.offsetLeft), duration: 1 }, "slideRow")
+          .to(blueWrap, { autoAlpha: 0, x: -60, duration: 0.8 }, "slideRow")
           .addLabel("redIn", "-=0.3")
-          .to(redWrap, { x: 0, scale: 1, rotate: 0, opacity: 1, duration: 1 }, "redIn")
+          .to(redWrap, { x: 0, scale: 1, rotate: 0, autoAlpha: 1, duration: 1 }, "redIn")
           .to({}, { duration: 1 }) 
           .addLabel("end");
       });
 
       // 📱 MOBILE & TABLET — SCROLL SWIPE ANIMATION
-      mm.add("(max-width: 900px)", () => {
+      mm.add("(max-width: 900px) and (min-height: 521px)", () => {
         // Set initial positions off-screen with rotation (autoAlpha prevents hidden card clicks)
         gsap.set(blueWrap, { x: -80, scale: 0.85, rotate: -4, autoAlpha: 0 });
         gsap.set(yellowWrap, { x: 80, scale: 0.85, rotate: 4, autoAlpha: 0 });
@@ -191,13 +193,13 @@ export default function SocialMediaWork() {
         // First card enters exactly like desktop
         gsap.to(blueWrap, {
           x: 0, scale: 1, rotate: 0, autoAlpha: 1, ease: "none",
-          scrollTrigger: { trigger: track, start: "top bottom", end: "top 25%", scrub: 0.5 }
+          scrollTrigger: { trigger: track, start: "top bottom", end: pinStart, scrub: 0.5, invalidateOnRefresh: true }
         });
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: track,
-            start: "top 20%",
+            start: pinStart,
             end: () => "+=" + Math.round(window.innerHeight * 2.5), // Gives plenty of scroll space
             pin: true,
             pinSpacing: true,
@@ -224,6 +226,16 @@ export default function SocialMediaWork() {
           .to({}, { duration: 0.6 }); // Pause before unpinning
       });
 
+      // Landscape / short displays retain the entrance movement but avoid
+      // pinning a card that is taller than the available viewport.
+      mm.add("(max-height: 520px)", () => {
+        [blueWrap, yellowWrap, redWrap].forEach((card, index) => {
+          gsap.fromTo(card, { x: index === 0 ? -80 : 80, scale: 0.85, rotate: index === 0 ? -4 : 4, autoAlpha: 0 },
+            { x: 0, scale: 1, rotate: 0, autoAlpha: 1, duration: 0.65, ease: "power2.out",
+              scrollTrigger: { trigger: card, start: "top 88%", once: true } });
+        });
+      });
+
       return () => mm.revert();
     },
     []
@@ -241,7 +253,7 @@ export default function SocialMediaWork() {
         <div className="sm-heading-big">
           <div className="sm-heading-eyebrow-wrap">
             <motion.span className="sm-eyebrow" variants={wordVariant} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.4 }}>
-              Social Media
+              Social Media · Additional Experience
             </motion.span>
             <motion.span className="exp-line-grow" style={{ width: lineWidth }}></motion.span>
           </div>

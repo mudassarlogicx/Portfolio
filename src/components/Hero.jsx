@@ -1,15 +1,20 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Megaphone, Database, Video, PenTool } from "lucide-react";
-import { FaReact, FaJs, FaCss3Alt, FaWhatsapp, FaWordpress, FaShopify } from "react-icons/fa";
-import { SiFirebase, SiTailwindcss, SiExpo, SiTypescript } from "react-icons/si";
+import { Megaphone, Database, Video, PenTool, BrainCircuit, Download, ArrowRight, Workflow } from "lucide-react";
+import { FaPython, FaReact, FaJs, FaCss3Alt, FaWhatsapp, FaWordpress, FaShopify } from "react-icons/fa";
+import { SiFirebase, SiTailwindcss, SiExpo, SiTypescript, SiFastapi, SiPostgresql } from "react-icons/si";
 import portrait from "../assets/hero-portrait.webp";
 import "./Hero.css";
 
 const stack = [
   { label: "React",                   icon: FaReact       },
   { label: "React Native",            icon: SiExpo        },
-  { label: "Database",                icon: Database      },
+  { label: "Python",                  icon: FaPython      },
+  { label: "FastAPI",                 icon: SiFastapi     },
+  { label: "PostgreSQL",              icon: SiPostgresql  },
+  { label: "AI / LLM Integration",    icon: BrainCircuit  },
+  { label: "RAG & Embeddings",        icon: Database      },
+  { label: "Automation",              icon: Workflow      },
   { label: "Firebase",                icon: SiFirebase    },
   { label: "JavaScript",              icon: FaJs          },
   { label: "TypeScript",              icon: SiTypescript  },
@@ -64,25 +69,24 @@ export default function Hero() {
           {/* Eyebrow — upar */}
           
 
-          {/* Title — I design, manage and build. (build yellow) */}
-          <h1 className="hero__title">
+          {/* Title — original animated word reveal */}
+          <h1 className="hero__title" aria-label="I design, build and automate.">
             {[
-              { word: "I",       accent: false },
-              { word: "design,", accent: false },
-              { word: "manage",  accent: false },
-              { word: "and",     accent: false },
-              { word: "build.",  accent: true  },
-            ].map(({ word, accent }, i) => (
-              <motion.span
-                key={i}
-                className={`hero__title-word${accent ? " hero__title-word--accent" : ""}`}
-                initial={{ opacity: 0, y: 60, skewY: 5 }}
-                animate={{ opacity: 1, y: 0,  skewY: 0 }}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 + i * 0.1 }}
-              >
-                {word}
-              </motion.span>
-              
+              [{ word: "I" }, { word: "design," }],
+              [{ word: "build" }, { word: "and" }],
+              [{ word: "automate.", accent: true }],
+            ].map((line, lineIndex) => (
+              <span className="hero__title-line" key={lineIndex}>
+                {line.map(({ word, accent }, wordIndex) => (
+                  <motion.span
+                    key={word}
+                    className={`hero__title-word${accent ? " hero__title-word--accent" : ""}`}
+                    initial={{ opacity: 0, y: 60, skewY: 5 }}
+                    animate={{ opacity: 1, y: 0, skewY: 0 }}
+                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1], delay: 0.1 + (lineIndex * 2 + wordIndex) * 0.1 }}
+                  >{word}</motion.span>
+                ))}
+              </span>
             ))}
           </h1>
               <motion.span
@@ -91,7 +95,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease, delay: 0.05 }}
           >
-            Full-Stack Developer & Digital Creative · Pakistan
+            Full-Stack Software Engineer | AI Integration & Automation
           </motion.span>
           {/* Subtitle */}
           <motion.p
@@ -100,12 +104,10 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0,  filter: "blur(0px)" }}
             transition={{ duration: 0.7, ease, delay: 0.65 }}
           >
-            Full-stack development meets social media growth and design,
-            including websites, mobile apps, and brand content, all handled by
-            one person, start to finish.
+            I build modern web and mobile applications, AI-powered solutions, and digital experiences that solve real-world problems.
           </motion.p>
 
-          {/* Buttons — sirf Book a call */}
+          {/* Primary and secondary actions */}
           <motion.div
             className="hero__actions"
             initial={{ opacity: 0, y: 20 }}
@@ -120,6 +122,12 @@ export default function Hero() {
             >
               <FaWhatsapp size={20} />
               Book a call
+            </a>
+            <button type="button" className="hero__cta-secondary" onClick={() => scrollToId("development")}>
+              View projects <ArrowRight size={17} />
+            </button>
+            <a href="/Mudassar_Javed_Qureshi_CV.pdf" download className="hero__cta-secondary">
+              Download CV <Download size={17} />
             </a>
           </motion.div>
 

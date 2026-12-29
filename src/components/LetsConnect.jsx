@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { FaGithub } from "react-icons/fa";
 import useGsapScrollTrigger from "../lib/useGsapScrollTrigger";
 import "./LetsConnect.css";
 
@@ -100,7 +101,7 @@ export default function LetsConnect() {
       <div className="lc-heading-block" ref={headingRef}>
         <span className="lc-eyebrow">Let's Connect</span>
         <h2 className="lc-heading">
-          Lets <span className="lc-heading-accent">build</span><br />
+          Let's <span className="lc-heading-accent">build</span><br />
           incredible work together.
         </h2>
       </div>
@@ -143,14 +144,17 @@ export default function LetsConnect() {
           <span className="lc-col-icon"><AtIcon /></span>
           <p className="lc-label">Socials</p>
           <div className="lc-social-row">
-            <a href="https://www.linkedin.com/in/mudassar-javed-qureshi-90b9a9414" target="_blank" rel="noopener noreferrer" className="lc-social-link">
+            <a href="https://www.linkedin.com/in/mudassar-javed-qureshi-90b9a9414" target="_blank" rel="noopener noreferrer" className="lc-social-link" aria-label="LinkedIn">
               <LinkedInIcon />
             </a>
-            <a href="https://www.instagram.com/mudassar_qurexhi?igsi=YjJ0ejc2NnVqMndt" target="_blank" rel="noopener noreferrer" className="lc-social-link">
+            <a href="https://www.instagram.com/mudassar_qurexhi?igsi=YjJ0ejc2NnVqMndt" target="_blank" rel="noopener noreferrer" className="lc-social-link" aria-label="Instagram">
               <InstagramIcon />
             </a>
-            <a href="https://www.facebook.com/share/19LuuB47BB/" target="_blank" rel="noopener noreferrer" className="lc-social-link">
+            <a href="https://www.facebook.com/share/19LuuB47BB/" target="_blank" rel="noopener noreferrer" className="lc-social-link" aria-label="Facebook">
               <FacebookIcon />
+            </a>
+            <a href="https://github.com/mudassarlogicx" target="_blank" rel="noopener noreferrer" className="lc-social-link" aria-label="GitHub">
+              <FaGithub size={20} />
             </a>
           </div>
         </div>
@@ -168,7 +172,7 @@ export default function LetsConnect() {
 
       {/* Big Name */}
       <div className="lc-name-wrap">
-        <h1 className="lc-name">MR. MUDASSAR</h1>
+        <p className="lc-name">MR. MUDASSAR</p>
       </div>
 
     </section>

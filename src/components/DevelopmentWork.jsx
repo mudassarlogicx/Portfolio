@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FaReact } from "react-icons/fa";
-import { SiElementor, SiExpo, SiFirebase, SiTailwindcss, SiWordpress } from "react-icons/si";
+import { FaReact, FaPython, FaJs, FaHtml5, FaCss3Alt } from "react-icons/fa";
+import { BrainCircuit, Database, FileCheck, FileText, TestTube, ScanText } from "lucide-react";
+import { SiElementor, SiExpo, SiFirebase, SiTailwindcss, SiWordpress, SiFastapi, SiPostgresql, SiTypescript } from "react-icons/si";
+import CareAxisImg from "../assets/careaxis.png";
 import OdoNovaImg from "../assets/odonova.webp";
 import RestoPOSImg from "../assets/restopos.webp";
 import DevsByteImg from "../assets/devsbyte.webp";
@@ -9,6 +11,68 @@ import "./DevelopmentWork.css";
 
 // Update project content and demo URLs here.
 const projects = [
+  {
+    id: "careaxis",
+    title: "CareAxis",
+    category: "AI-Powered Healthcare Platform",
+    summary: "AI-assisted ISP, BSP and LOC documentation grounded in patient records and approved guidance, with clinician review and formatted PDF exports.",
+    highlights: ["EHR integration", "RAG & embeddings", "Clinician review"],
+    challenge: "Clinicians need structured documentation based on several patient records while preserving source traceability and patient identity.",
+    solution: "Built a full-stack workflow that imports EHR documents, extracts and saves readings, retrieves relevant guidance and writing examples, and generates drafts for clinician approval.",
+    features: [
+      { label: "ISP, BSP & LOC", desc: "Generate Individual Support Plans, Behavior Support Plans and Level of Care documentation." },
+      { label: "EHR & document import", desc: "Import patient records, preview PDFs and select source documents." },
+      { label: "AI extraction & RAG", desc: "Reusable document readings, vector embeddings and retrieval of relevant guidance." },
+      { label: "Identity & sources", desc: "Review patient identity mismatches and track supporting sources." },
+      { label: "Clinician review", desc: "Review, revise, approve and sign generated plans." },
+      { label: "PDF export", desc: "Export clinician-approved plans as formatted PDFs." },
+    ],
+    stack: [
+      { icon: FaReact, label: "React JS" },
+      { icon: SiTypescript, label: "TypeScript" },
+      { icon: FaPython, label: "Python" },
+      { icon: SiFastapi, label: "FastAPI" },
+      { icon: SiPostgresql, label: "PostgreSQL" },
+      { icon: BrainCircuit, label: "OpenAI / RAG" },
+      { icon: Database, label: "Vector Embeddings" },
+    ],
+    image: CareAxisImg,
+    imageAlt: "CareAxis clinical documentation interface with fictional demo patient data",
+    demoUrl: "https://careaxis.cursahealth.com",
+    linkLabel: "Live platform",
+    secondaryUrl: "https://drive.google.com/file/d/1zfqKtH4YmRjcLMdmo_b9zl4MeWUgUJMu/view",
+    secondaryLabel: "Video walkthrough",
+    note: "Walkthrough uses fictional demo patient data.",
+    accentColor: "#41CFA0",
+  },
+  {
+    id: "doctestkit",
+    title: "DocTestKit",
+    category: "AI Document Testing Toolkit · v0.3.0",
+    summary: "A pip-installable Python toolkit for testing and validating AI document outputs with automated verification and an interactive testing workbench.",
+    highlights: ["Citation verification", "Mutation & regression testing", "OCR validation"],
+    challenge: "AI document pipelines need repeatable tests to catch extraction errors, unsupported answers and regressions.",
+    solution: "Built configurable document test suites, source verification and a workbench for managing documents, adapters, saved projects and test results.",
+    features: [
+      { label: "Source & citation verification", desc: "Check answers and extraction results against supporting documents." },
+      { label: "Mutation & regression tests", desc: "Inject test faults and compare results across iterations." },
+      { label: "PDF & OCR validation", desc: "Test text extraction and scanned document workflows." },
+      { label: "Interactive workbench", desc: "Review reports, persistent history and automated verification." },
+      { label: "Custom test suites", desc: "Manage custom documents, build configurable suites and use AI-assisted answers." },
+      { label: "Project configuration", desc: "Import CSV or Excel data, configure adapters and save projects." },
+    ],
+    stack: [
+      { icon: FaPython, label: "Python" },
+      { icon: FileText, label: "PDF Processing" },
+      { icon: ScanText, label: "OCR" },
+      { icon: FileCheck, label: "Automated Validation" },
+    ],
+    illustration: true,
+    demoUrl: "https://github.com/mudassarlogicx/doctestkit",
+    linkLabel: "View GitHub",
+    note: "Explore the source repository.",
+    accentColor: "#38BDF8",
+  },
   {
     id: "odonova",
     title: "OdoNova",
@@ -46,7 +110,7 @@ const projects = [
     challenge: "Paper tickets and staff hand-offs slow down orders during busy service hours.",
     solution: "Orders flow from waiter to kitchen in real time, with separate admin, chef and waiter views and no page reloads.",
     features: [
-      { label: "Admin dashboard", desc: "Waiter activity and operational insights." },
+      { label: "Admin dashboard", desc: "Table and staff attendance management, waiter activity and operational insights." },
       { label: "Tables & waiters", desc: "Table status, session timers and order alerts." },
       { label: "Kitchen display", desc: "Track pending, preparing and ready orders." },
       { label: "Role-based access", desc: "Separate admin, chef and waiter workflows." },
@@ -54,8 +118,9 @@ const projects = [
       { label: "Menu management", desc: "Update items, prices and categories." },
     ],
     stack: [
-      { icon: FaReact, label: "React.js" },
-      { icon: SiTailwindcss, label: "Tailwind CSS" },
+      { icon: FaHtml5, label: "HTML5" },
+      { icon: FaCss3Alt, label: "CSS3" },
+      { icon: FaJs, label: "JavaScript" },
       { icon: SiFirebase, label: "Firebase" },
     ],
     image: RestoPOSImg,
@@ -128,14 +193,25 @@ function ProjectCard({ project, index, reduceMotion, onSwipe }) {
     <article className="dev-card" style={{ "--card-accent": project.accentColor }}>
       <div className="dev-card-main">
         <div
-          className="dev-card-image-wrap"
+          className={`dev-card-image-wrap ${project.id === "careaxis" ? "careaxis-preview" : ""}`}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={() => { touchStart.current = null; }}
         >
           <span className="dev-card-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-          <img src={project.image} alt={project.imageAlt} className="dev-card-image" decoding="async" draggable={false} />
-          <span className="dev-preview-label" aria-hidden="true">Project preview</span>
+          {project.illustration ? (
+            <div className="dev-toolkit-preview" role="img" aria-label="DocTestKit version 0.3.0 project illustration: document testing, verification and reports">
+              <div className="dev-toolkit-mark"><FileCheck size={38} strokeWidth={1.5} /></div>
+              <strong>DocTestKit</strong><span className="dev-toolkit-version">v0.3.0</span>
+              <p>Test AI document outputs.</p>
+              <div className="dev-toolkit-flow">
+                <span><FileText size={19} /> Documents</span><ArrowIcon />
+                <span><TestTube size={19} /> Test suites</span><ArrowIcon />
+                <span><FileCheck size={19} /> Verify & report</span>
+              </div>
+            </div>
+          ) : <img src={project.image} alt={project.imageAlt} className="dev-card-image" decoding="async" draggable={false} />}
+          <span className="dev-preview-label" aria-hidden="true">{project.illustration ? "Project illustration" : "Project preview"}</span>
           <span className="dev-swipe-hint" aria-hidden="true">Swipe to explore ↔</span>
         </div>
 
@@ -160,10 +236,13 @@ function ProjectCard({ project, index, reduceMotion, onSwipe }) {
             <a
               className="dev-demo-link" href={project.demoUrl}
               target="_blank" rel="noopener noreferrer"
-              aria-label={`View ${project.title} ${project.linkLabel ? "website" : "live demo"} (opens in a new tab)`}
+              aria-label={`${linkLabel}: ${project.title} (opens in a new tab)`}
             >
               <span>{linkLabel}</span><ArrowIcon external />
             </a>
+            {project.secondaryUrl && <a className="dev-demo-link dev-demo-link--secondary" href={project.secondaryUrl} target="_blank" rel="noopener noreferrer">
+              <span>{project.secondaryLabel}</span><ArrowIcon external />
+            </a>}
             {hasDetails && <button
               className="dev-details-toggle" type="button"
               aria-expanded={expanded} aria-controls={detailsId}
@@ -320,7 +399,7 @@ export default function DevelopmentWork() {
             </AnimatePresence>
           </div>
           <div className="dev-meta-row">
-            <span className="dev-meta-note">{project.linkLabel ? "Explore the design. Visit the website." : "Explore the build. Try the live demo."}</span>
+            <span className="dev-meta-note">{project.note || (project.linkLabel ? "Explore the design. Visit the website." : "Explore the build. Try the live demo.")}</span>
             <div className="dev-arrow-controls dev-arrow-controls--mobile" aria-label="Project navigation">
               <button className="dev-chevron" type="button" onClick={() => stepProject(-1)} aria-label="Previous project"><ArrowIcon direction="left" /></button>
               <button className="dev-chevron" type="button" onClick={() => stepProject(1)} aria-label="Next project"><ArrowIcon /></button>

@@ -1,16 +1,35 @@
-# React + Vite
+# Mudassar Javed Qureshi — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + Vite portfolio, with the original light/dark theme, Framer Motion animations and GSAP scroll sequences.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12+ (Node.js 24 recommended).
 
-## React Compiler
+```sh
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Production build
 
-## Expanding the Oxlint configuration
+```sh
+npm run build
+npm run preview
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Netlify build command: `npm run build`  
+Publish directory: `dist`
+
+## Updating content
+
+- Hero, skills and public CV download: `src/components/Hero.jsx`, `public/Mudassar_Javed_Qureshi_CV.pdf`
+- Selected projects: `src/components/DevelopmentWork.jsx`
+- Software engineering experience: `src/components/ExperienceSection.jsx`
+- Additional experience / brand cards: `src/components/SocialMediaWork.jsx`
+- Services: `src/components/WhatIHelpShape.jsx`
+- Shared section sizing and responsive layout: `src/index.css`, `src/layout.css`
+- Metadata: `index.html`
+
+The included CV is the public-facing version; the street address has been shortened to city/district.
+The CareAxis preview is from its supplied project portfolio; the walkthrough is a fictional-patient demo. The DocTestKit v0.3.0 graphic is an illustration, not an application screenshot.

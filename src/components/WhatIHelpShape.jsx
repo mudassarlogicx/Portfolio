@@ -14,6 +14,11 @@ import {
   Video,
   Scissors,
   PenTool,
+  BrainCircuit,
+  Database,
+  Workflow,
+  FileSearch,
+  Server,
 } from "lucide-react";
 import "./WhatIHelpShape.css";
 
@@ -31,6 +36,34 @@ const CARDS = [
     theme: "yellow",
     desc: "Cross-platform apps that feel native on iOS and Android from a single codebase, built for real-world use, not just demos.",
     tags: ["React Native", "Expo", "Offline Support", "Cross-Platform"],
+  },
+  {
+    title: "AI Integration",
+    icon: BrainCircuit,
+    theme: "navy",
+    desc: "Integrate OpenAI models and LLM-powered features into practical applications, with structured outputs and thoughtful validation.",
+    tags: ["OpenAI APIs", "LLMs", "Prompt Engineering"],
+  },
+  {
+    title: "Backend Development",
+    icon: Server,
+    theme: "yellow",
+    desc: "Build robust APIs, authentication, data models and integrations that connect applications securely to their data.",
+    tags: ["Python", "FastAPI", "PostgreSQL", "REST APIs"],
+  },
+  {
+    title: "AI Automation",
+    icon: Workflow,
+    theme: "navy",
+    desc: "Automate repetitive workflows with AI-powered extraction, structured processing, validation and integration with existing systems.",
+    tags: ["Python", "AI Workflows", "Automation", "Validation"],
+  },
+  {
+    title: "RAG & Document Processing",
+    icon: FileSearch,
+    theme: "yellow",
+    desc: "Turn documents into useful, source-grounded results through extraction, vector embeddings, retrieval and document testing.",
+    tags: ["RAG", "Embeddings", "PDF / OCR", "Document Testing"],
   },
   {
     title: "E-Commerce Websites",
@@ -72,6 +105,10 @@ const TOOLS = [
   { name: "React", Icon: Atom },
   { name: "React Native", Icon: Smartphone },
   { name: "Expo", Icon: Rocket },
+  { name: "Python / FastAPI", Icon: Server },
+  { name: "PostgreSQL", Icon: Database },
+  { name: "OpenAI", Icon: BrainCircuit },
+  { name: "Automation", Icon: Workflow },
   { name: "VS Code", Icon: Code2 },
   { name: "Canva", Icon: Palette },
   { name: "Adobe Premiere Pro", Icon: Video },
@@ -89,7 +126,7 @@ export default function WhatIHelpShape() {
 
   useGsapScrollTrigger(
     sectionRef,
-    (gsap, ScrollTrigger) => {
+    (gsap) => {
       const intro = introRef.current;
       const deckWrap = deckWrapRef.current;
       const cards = cardRefs.current;
@@ -123,7 +160,7 @@ export default function WhatIHelpShape() {
       // ══════════════════════════════════════════════════
       // DESKTOP: TILTED ENTRANCE & FAST SCROLL SNAP
       // ══════════════════════════════════════════════════
-      mm.add("(min-width: 901px)", () => {
+      mm.add("(min-width: 901px) and (min-height: 521px)", () => {
         cards.forEach((card, i) => {
           gsap.set(card, {
             y: i === 0 ? 0 : 260,
@@ -184,7 +221,7 @@ export default function WhatIHelpShape() {
       // ══════════════════════════════════════════════════
       // MOBILE
       // ══════════════════════════════════════════════════
-      mm.add("(max-width: 900px)", () => {
+      mm.add("(max-width: 900px), (max-height: 520px)", () => {
         cards.forEach((card) => {
           gsap.set(card, { y: 60, opacity: 0 });
           gsap.to(card, {
@@ -214,7 +251,7 @@ export default function WhatIHelpShape() {
               to <span className="wis-heading-accent">Shape</span>...
             </h2>
             <p className="wis-sub">
-              From code to content — everything you need to build and grow your brand online.
+              From software and AI to design and content — practical solutions for building and growing your digital presence.
             </p>
           </div>
 

@@ -165,13 +165,3 @@
   .wis-card { position: relative; inset: auto; min-height: 210px; }
   .wis-deck-progress { display: none; }
 }
-.dev-work .dev-card-image-wrap {
-  aspect-ratio: 4 / 3;
-  height: auto;
-  min-height: 0;
-}
-
-.dev-work .dev-card-image {
-  padding: 8px;
-  object-fit: contain;
-}

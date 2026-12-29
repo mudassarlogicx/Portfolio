@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FaReact, FaPython, FaJs, FaHtml5, FaCss3Alt } from "react-icons/fa";
+import { FaReact, FaPython, FaJs } from "react-icons/fa";
 import { BrainCircuit, Database, FileCheck, FileText, TestTube, ScanText } from "lucide-react";
 import { SiElementor, SiExpo, SiFirebase, SiTailwindcss, SiWordpress, SiFastapi, SiPostgresql, SiTypescript } from "react-icons/si";
 import CareAxisImg from "../assets/careaxis.png";
@@ -105,10 +105,10 @@ const projects = [
     id: "restopos",
     title: "RestoPOS",
     category: "Web App · Multi-role",
-    summary: "From table to kitchen, keep orders moving with live updates and dedicated views for every role.",
+    summary: "A React.js restaurant management platform that connects table orders, live kitchen updates and dedicated admin, chef and waiter workflows.",
     highlights: ["Live orders", "Kitchen display", "Role-based access"],
     challenge: "Paper tickets and staff hand-offs slow down orders during busy service hours.",
-    solution: "Orders flow from waiter to kitchen in real time, with separate admin, chef and waiter views and no page reloads.",
+    solution: "Migrated the application to React.js with reusable components and synchronized Firebase data, connecting the waiter, kitchen and admin workflows in real time.",
     features: [
       { label: "Admin dashboard", desc: "Table and staff attendance management, waiter activity and operational insights." },
       { label: "Tables & waiters", desc: "Table status, session timers and order alerts." },
@@ -118,13 +118,12 @@ const projects = [
       { label: "Menu management", desc: "Update items, prices and categories." },
     ],
     stack: [
-      { icon: FaHtml5, label: "HTML5" },
-      { icon: FaCss3Alt, label: "CSS3" },
+      { icon: FaReact, label: "React.js" },
       { icon: FaJs, label: "JavaScript" },
       { icon: SiFirebase, label: "Firebase" },
     ],
     image: RestoPOSImg,
-    imageAlt: "RestoPOS restaurant order management app preview",
+    imageAlt: "RestoPOS restaurant management interface showcase with illustrative orders",
     demoUrl: "https://resturantordersystem.netlify.app/",
     accentColor: "#F97316",
   },
@@ -193,7 +192,7 @@ function ProjectCard({ project, index, reduceMotion, onSwipe }) {
     <article className="dev-card" style={{ "--card-accent": project.accentColor }}>
       <div className="dev-card-main">
         <div
-          className={`dev-card-image-wrap ${project.id === "careaxis" ? "careaxis-preview" : ""}`}
+          className="dev-card-image-wrap"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={() => { touchStart.current = null; }}
